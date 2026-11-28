@@ -5,11 +5,28 @@
 #SBATCH --partition=teach_cpu
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --time=0:20:00
-#SBATCH--mem=500M
+#SBATCH --time=0:30:00
+#SBATCH --mem=1500M
+#SBATCH --output=./slurm_logs/slurm-%j.out
 
-module add languages/R/4.5.1
+mkdir -p slurm_logs/
+
+source ~/initConda.sh
+
+conda activate 
 
 conda activate env_2394435
 
-snakemake --profile 
+echo "CONDA PREFIX:"
+echo "$CONDA_PREFIX"
+
+echo "RSCRIPT LOCATION:"
+which Rscript
+
+echo "R LIBRARY PATHS:"
+Rscript -e 'print(.libPaths())'
+
+echo "TESTING THIS.PATH:"
+Rscript -e 'library(this.path); print(packageVersion("this.path"))'
+
+snakemake --profile .

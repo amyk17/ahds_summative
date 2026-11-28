@@ -1,7 +1,6 @@
-configfile: "config.yml"
-
 rule all: 
     input:
+        "logs/00_install_packages.log",
         "logs/01_pmid_derivation.log",
         "logs/02_download_articles.log",
         "logs/03_check_data.log",
@@ -10,9 +9,20 @@ rule all:
         "data/clean/top_terms.rds",
         "results/therapy_wordcloud.png"
 
+rule install_packages:
+    input:
+        "code/README.md"
+    output:
+        "logs/00_install_packages.log"
+    shell:
+        """
+        cd code
+        Rscript 00_install_rpackages.R > ../logs/00_install_packages.log
+        """
+
 rule derive_pmid:
     input: 
-        "code/README.md"
+        "logs/00_install_packages.log"
     output:
         "logs/01_pmid_derivation.log"
     shell:

@@ -1,13 +1,19 @@
 cluster-cancel: scancel %j
 cluster:
-  sbatch
+  "sbatch
     --partition=teach_cpu
     --account=sscm040064
+    --mem={resources.mem_mb}
+    --cpus-per-task={threads}
     --nodes=1
-    --time=0:10:00
-    --mem=1000M
+    --time={resources.runtime}
     --ntasks-per-node=1
+    --output=slurm_logs/slurm-%j.out
+    "
 
-jobs: 8  
+jobs: 8
 
+default-resources:
+  - mem_mb=16000
+  - runtime=60
 

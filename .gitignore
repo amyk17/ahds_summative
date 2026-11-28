@@ -6,3 +6,4 @@ results/therapy_wordcloud.png
 .RData
 code/.RData
 code/.Rhistory.DS_Store
+slurm_logs/
