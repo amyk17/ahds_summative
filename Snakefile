@@ -7,6 +7,7 @@ test_number = 20
 
 rule all: 
     input:
+        "logs/slurm_activate.log"
         "logs/00_install_packages.log",
         "logs/01_pmid_derivation.log",
         "logs/02_download_articles.log",
@@ -16,9 +17,19 @@ rule all:
         "data/clean/top_terms.rds",
         "results/therapy_wordcloud.png"
 
-rule install_packages:
+rule slurm_activate:
     input:
         "code/README.md"
+    output:
+        "logs/slurm_activate.log"
+    shell:
+        """
+        sbatch --wait j_amr.sh > logs/slurm_activate.log
+        """
+
+rule install_packages:
+    input:
+        "logs/slurm_activate.log"
     output:
         "logs/00_install_packages.log"
     shell:

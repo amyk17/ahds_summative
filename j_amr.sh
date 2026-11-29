@@ -17,16 +17,8 @@ conda activate
 
 conda activate env_2394435
 
-echo "CONDA PREFIX:"
-echo "$CONDA_PREFIX"
+mkdir -p logs/
 
-echo "RSCRIPT LOCATION:"
-which Rscript
+cd "$SLURM_SUBMIT_DIR"
 
-echo "R LIBRARY PATHS:"
-Rscript -e 'print(.libPaths())'
-
-echo "TESTING THIS.PATH:"
-Rscript -e 'library(this.path); print(packageVersion("this.path"))'
-
-snakemake --profile .
+snakemake --profile . all --unlock
