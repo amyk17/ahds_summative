@@ -10,7 +10,11 @@ datadir="${1:-../data/raw}"
 ESEARCH="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"
 DATABASE="pubmed" #database
 QUERY='"antimicrobial resistance"[Title/Abstract] AND "therapy"[Title/Abstract]' #base query for the search
-RETMAX=10000 #maximum number of records to retrieve
+if [ "$test_batch" = "TRUE" ]; then #maximum number of records to retrieve
+            RETMAX="$test_number"
+        else
+            RETMAX=100000    
+        fi
 FORMAT="xml" #download in xml format
 MINYEAR=2017 
 MAXYEAR=2026
@@ -27,4 +31,7 @@ curl -G -sS "$ESEARCH" \
     --data-urlencode "maxdate=$MAXYEAR" \
     -o $OUTPUT 
 
-
+##test batches
+if [ "$test_batch" = "TRUE" ]; then
+    head -n "$test_number" "$datadir/PMID_amr.xml" > tmp && mv tmp PMID_amr.xml
+fi

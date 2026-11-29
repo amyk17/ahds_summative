@@ -1,3 +1,10 @@
+#Snakefile
+configfile: "config.yaml"
+
+##Test settings
+test_batch = str(config.get("test_run", False)).lower() == "true"
+test_number = 20
+
 rule all: 
     input:
         "logs/00_install_packages.log",
@@ -25,10 +32,13 @@ rule derive_pmid:
         "logs/00_install_packages.log"
     output:
         "logs/01_pmid_derivation.log"
+    params: 
+        test_run= "TRUE" if test_batch else "FALSE",
+        n_test=test_number
     shell:
         """
         cd code
-        bash 01_PMID_derivation.sh > ../logs/01_pmid_derivation.log
+        test_batch={params.test_run} test_number={params.n_test} bash 01_PMID_derivation.sh > ../logs/01_pmid_derivation.log
         """
 
 rule download_articles:
@@ -91,10 +101,13 @@ rule visualisation:
         "data/clean/top_terms.rds"
     output:
         "results/therapy_wordcloud.png"
+    params:
+        test_run= "TRUE" if test_batch else "FALSE",
+        n_test=test_number
     shell:
         """
         cd code
-        Rscript 07_data_visualisation.R
+        test_batch={params.test_run} test_number={params.n_test} Rscript 07_data_visualisation.R
         """
 
 rule clean:

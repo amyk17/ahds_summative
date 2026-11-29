@@ -2,7 +2,7 @@
 ####installing packages from CRAN needed in R that were not available in conda-forge
 
 #make directory for snakemake logs
-create.dir("logs")
+dir.create("../logs")
 
 ##linking CRAN
 options(repos= c(CRAN = "https://cloud.r-project.org"))

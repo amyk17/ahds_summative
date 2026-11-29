@@ -9,6 +9,8 @@ Use the VS Code terminal to create the conda environment from "environment.yml",
 
 ***ggwordcloud didn't come from conda, had to be installed through CRAN 
 
+****set config to False if running the whole batch, otherwise it will be set to True to run a batch of 20 files 
+
 •••could also include what the imputs and outputs are for each script// how they link together
 01_PMID_derivation.sh
 Creates a URL which uses the esearch command of the E-uilities programme to download a list of PubMed ID's (PMID) in a xml format. 

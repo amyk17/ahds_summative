@@ -17,3 +17,5 @@ default-resources:
   - mem_mb=16000
   - runtime=60
 
+config:
+  - test_run=True

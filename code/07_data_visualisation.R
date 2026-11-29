@@ -21,6 +21,12 @@ setwd(paste0(this.dir(), "/.."))
 ##loading top terms file
 top_terms <- read_rds("./data/clean/top_terms.rds")
 
+##for test batches
+test_batch <- Sys.getenv("test_batch", "FALSE") == "TRUE"
+##creating loops for sizes based on TRUE/FALSE settings
+max_words <- if (test_batch) 5 else 20   # number of words plotted
+max_size  <- if (test_batch) 5 else 20    # size of the biggest word
+
 ##creating colour terms
 therapy_groups<- sort(unique(top_terms$topic))
 therapy_colours <- setNames(
@@ -33,7 +39,7 @@ word_colours <- therapy_colours[as.character(top_terms$topic)]
 
 top_terms <- top_terms |>
   group_by(topic) |> 
-  slice_max(beta, n = 20) |> ##reducing number of words from each category in the cloud
+  slice_max(beta, n = max_words) |> ##reducing number of words from each category in the cloud
   ungroup() ##ungrouping so topic is recognised by ggplot
   
 
@@ -44,7 +50,7 @@ terms_map <- aes(label = token, size = beta, color = factor(topic))
 set.seed(1)
 therapy_cloud <- (ggplot(data=top_terms, mapping=terms_map) +
   geom_text_wordcloud_area(show.legend = TRUE) +
-    scale_size_area(max_size=20) +
+    scale_size_area(max_size=max_size) +
     scale_colour_manual(labels = c("Antibodies", "Anti-sense Therapeutics", "Anti-microbial Peptides", "Bacteriophages", 
                         "CRISPR", "Resistance Barriers", "Vaccinations", "Other Therapies"),
                         values = word_colours,
