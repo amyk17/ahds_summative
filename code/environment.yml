@@ -8,11 +8,14 @@ dependencies:
   - r-base=4.4.3
   - r-tidyverse=2.0.0
   - r-xml2
-  - r-XML
+  - r-xml
   - r-tidytext  
   - gsl
   - pkg-config
   - compilers
+  - zlib
+  - libpng
+  - lz
   
 
 

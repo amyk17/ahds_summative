@@ -11,7 +11,7 @@ my_library <- file.path(Sys.getenv("CONDA_PREFIX"), "lib/R/library")
 .libPaths(c(my_library, .libPaths()))
 
 ##Packages needed for Rscripts
-packages <- c("ggwordcloud", "tidylda", "topicmodels", "this.path", "XML")
+packages <- c("ggwordcloud", "tidylda", "topicmodels", "this.path", "XML", "png", "gridtext")
 
 ##identifying packages that have been installed in this library
 installed <- rownames(installed.packages(lib.loc = my_library))
