@@ -11,7 +11,7 @@ cluster:
     --output=slurm_logs/slurm-%j.out
     "
 
-jobs: 8
+jobs: 9
 
 default-resources:
   - mem_mb=16000
