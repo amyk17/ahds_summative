@@ -1,0 +1,22 @@
+name: env_2394435
+channels:
+  - conda-forge
+  - defaults
+  - bioconda
+dependencies:
+  - snakemake=7.26
+  - r-base=4.4.3
+  - r-tidyverse=2.0.0
+  - r-xml2
+  - r-xml
+  - r-tidytext  
+  - gsl
+  - pkg-config
+  - compilers
+  - zlib
+  - libpng
+  - lz
+  
+
+
+
