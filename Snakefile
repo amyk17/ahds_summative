@@ -7,7 +7,7 @@ test_number = 20
 
 rule all: 
     input:
-        "logs/slurm_activate.log"
+        "logs/slurm_activate.log",
         "logs/00_install_packages.log",
         "logs/01_pmid_derivation.log",
         "logs/02_download_articles.log",
