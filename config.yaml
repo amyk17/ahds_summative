@@ -17,5 +17,6 @@ default-resources:
   - mem_mb=16000
   - runtime=60
 
+###test batch true=batch of 20 
 config:
   - test_run=True
