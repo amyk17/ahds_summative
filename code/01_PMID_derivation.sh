@@ -33,5 +33,5 @@ curl -G -sS "$ESEARCH" \
 
 ##test batches
 if [ "$test_batch" = "TRUE" ]; then
-    head -n "$test_number" "$datadir/PMID_amr.xml" > tmp && mv tmp PMID_amr.xml
+    head -n "$test_number" "$datadir/PMID_amr.xml" > tmp && mv tmp $datadir/PMID_amr.xml
 fi

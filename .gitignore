@@ -7,3 +7,4 @@ results/therapy_wordcloud.png
 code/.RData
 code/.Rhistory.DS_Store
 slurm_logs/
+.git
