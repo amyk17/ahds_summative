@@ -38,7 +38,7 @@ snakemake clean removes data/raw, data/clean, logs/, & results/ directories and 
 Installs R packages "this.path", "ggwordcloud", "topicmodels", "tidylda", "XML", "png" & "gridtext". These packages are not apart of conda-forge and therefore had to be downloaded directly from CRAN. 
 "this.path", "ggwordcloud", "topicmodels", "tidylda", "XML" are all required for the Rscripts. "png" and "gridtext" are both dependencies for "ggwordcloud" to run. 
 
-### 01_PMID_derivation.sh
+### 01_PMID_derivation.sh
 Creates a URL which uses the esearch command of the E-uilities programme to download a list of PubMed ID's (PMID) in a xml format to "PMID_amr.xml" in data/raw. 
 When test_run=True only the first 20 PMID's are searched for via "$RETMAX"
 
