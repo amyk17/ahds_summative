@@ -1,8 +1,7 @@
 #!/bin/Rscript
 ####installing packages from CRAN needed in R that were not available in conda-forge
 
-
-##linking CRAN
+##linking to CRAN
 options(repos= c(CRAN = "https://cloud.r-project.org"))
 
 ##setting packages library to env_2394435
