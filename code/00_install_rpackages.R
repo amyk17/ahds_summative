@@ -4,13 +4,13 @@
 ##linking to CRAN
 options(repos= c(CRAN = "https://cloud.r-project.org"))
 
-##setting packages library to env_2394435
+##setting packages library to conda environment
 my_library <- file.path(Sys.getenv("CONDA_PREFIX"), "lib/R/library")
 
 ##using new library
 .libPaths(c(my_library, .libPaths()))
 
-##Packages needed for Rscripts
+##packages needed for Rscripts
 packages <- c("ggwordcloud", "tidylda", "topicmodels", "this.path", "XML", "png", "gridtext")
 
 ##identifying packages that have been installed in this library

@@ -7,12 +7,14 @@ library(tidyverse)
 #reading the xml files 
 library(xml2)
 library(XML)
+
+##for working directory 
 library(this.path)
 
 #setting the working directory
 setwd(paste0(this.dir(), "/.."))
 
-##create variable for checked data directory 
+##creating a variable for checked data directory 
 clean_dir <- "data/clean/"
 
 ##creating an object of batch_??.xml files to specify file use
@@ -28,7 +30,7 @@ article_info <- map_dfr(xml_articles, function(x) {
   tibble(
       PMID = xml_text(xml_find_first(article, ".//PMID")),
       Year = xml_text(xml_find_first(article, ".//Year")),
-      Title = xml_text(xml_find_first(article, ".//ArticleTitle | .//BookTitle")),
+      Title = xml_text(xml_find_first(article, ".//ArticleTitle | .//BookTitle")), ##including book titles as seperate
       Abstract = paste(xml_text(xml_find_all(article, ".//Abstract/AbstractText")), collapse = " ")
     )
   })

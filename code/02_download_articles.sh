@@ -10,7 +10,7 @@ DATABASE="pubmed"
 BATCHSIZE=250
 
 #searching and extracting PMID's from xml file
-grep -o '<Id>[0-9]*</Id>' "$INPUT" | sed 's/<[^>]*>//g' > "$datadir/articles.txt"
+grep -o '<Id>[0-9]*</Id>' "$INPUT" | sed 's/<[^>]*>//g' > "$datadir/articles.txt" ##extracting numbers between <Id>
 num_articles=$(wc -l <"$datadir/articles.txt") #counting the number of articles found
 echo "Number of articles found: $num_articles"
 

@@ -22,7 +22,7 @@ setwd(paste0(this.dir(), "/.."))
 article_search <- read_rds("./data/clean/article_search.rds") |>
   as_tibble()
 
-##setting the list for the seed
+##setting the list for the seeded LDA
 therapies <- list(
   antibodies = c("antibodies", "monoclonal antibodies", "IgG",  "mAbs", "immunoprophylaxis", "bioconjugation", "MAPS", "antibody", "immunotherapy", "immunotherapeutic"),
   antisense_therapeutics = c("antisense therapeutics", "mRNA", "RNA", "oligomers", "nucleotide antibiotics", "oligonucleotides", "locked nucleic acids",
@@ -67,7 +67,7 @@ boost <- 1
 ##create eta to control the topic word distribution
 control_distribution <- matrix(0.05, nrow = length(therapy_types), ncol=length(seed_vocab), dimnames = list(therapy_types, seed_vocab))
 
-##search for matches in words
+##search for matches of words in articles 
 for (nm in names(therapies)){
   pattern <- paste0("^(", paste(therapies[[nm]], collapse = "|"), ")")
   hits <-grep(pattern, seed_vocab, ignore.case=TRUE)
@@ -79,13 +79,13 @@ for (nm in names(therapies)){
 set.seed(1)
 therapies_lda <- tidylda(
     data= words_matrix,
-    k= 8,
+    k= 8, #numbe rof therapy groups + extra group
     iterations= 1000,
-    burnin = 500,
-    alpha = 0.1,
+    burnin = 500, #inital itrations discarded
+    alpha = 0.1, # low alpha (1/k) since texts are short 
     eta = control_distribution,
     verbose = TRUE,
-    optimize_alpha = FALSE,
+    optimize_alpha = FALSE, #keeps probability for each topic the same
     calc_likelihood = TRUE, 
     likelihood_every = 10, 
     calc_r2 = FALSE, 
@@ -93,7 +93,7 @@ therapies_lda <- tidylda(
     mh_steps = 1
     )
 
-beta  <- tidy(therapies_lda, matrix = "beta")    # topic, token, beta
+beta  <- tidy(therapies_lda, matrix = "beta")    # topic, token, & beta
 
 top_terms <- beta |>
   group_by(topic) |> 

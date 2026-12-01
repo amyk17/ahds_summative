@@ -18,7 +18,7 @@ setwd(paste0(this.dir(), "/.."))
 article_info <- read_rds("./data/clean/article_information.rds") |>
   as_tibble()
 
-##merging abstract & title for search
+##merging abstract & title columns before search
 article_info <- article_info |>
   mutate(title_abstract = str_squish(paste(Title, Abstract)) )
 
@@ -44,7 +44,3 @@ article_info <- article_info |>
 
 ##save tibble
 write_rds(article_info, "./data/clean/article_search.rds")
-
-
-
-

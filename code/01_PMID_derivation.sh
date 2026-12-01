@@ -7,13 +7,13 @@ mkdir -p ../data/raw
 datadir="${1:-../data/raw}"
 
 #create the main search query 
-ESEARCH="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"
+ESEARCH="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" 
 DATABASE="pubmed" #database
 QUERY='"antimicrobial resistance"[Title/Abstract] AND "therapy"[Title/Abstract]' #base query for the search
 if [ "$test_batch" = "TRUE" ]; then #maximum number of records to retrieve
             RETMAX="$test_number"
         else
-            RETMAX=100000    
+            RETMAX=100000    ##maximum retuns allowed 
         fi
 FORMAT="xml" #download in xml format
 MINYEAR=2017 
@@ -31,7 +31,7 @@ curl -G -sS "$ESEARCH" \
     --data-urlencode "maxdate=$MAXYEAR" \
     -o $OUTPUT 
 
-##test batches
+##test batches file for checking 
 if [ "$test_batch" = "TRUE" ]; then
     head -n "$test_number" "$datadir/PMID_amr.xml" > tmp && mv tmp $datadir/PMID_amr.xml
 fi

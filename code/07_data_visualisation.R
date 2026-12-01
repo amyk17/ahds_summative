@@ -23,9 +23,10 @@ top_terms <- read_rds("./data/clean/top_terms.rds")
 
 ##for test batches
 test_batch <- Sys.getenv("test_batch", "FALSE") == "TRUE"
+
 ##creating loops for sizes based on TRUE/FALSE settings
 max_words <- if (test_batch) 5 else 20   # number of words plotted
-max_size  <- if (test_batch) 5 else 20    # size of the biggest word
+max_size  <- if (test_batch) 10 else 20    # size of the biggest word
 
 ##creating colour terms
 therapy_groups<- sort(unique(top_terms$topic))
@@ -43,7 +44,7 @@ top_terms <- top_terms |>
   ungroup() ##ungrouping so topic is recognised by ggplot
   
 
-##creating aes terms outside of ggplot so wordcloud runs
+##creating aes terms outside of ggwordcloud so wordcloud runs
 terms_map <- aes(label = token, size = beta, color = factor(topic))
 
 ##creating the wordcloud

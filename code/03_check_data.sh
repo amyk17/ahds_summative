@@ -68,7 +68,6 @@ for f in ../data/raw/formatted/batch_??.xml; do
   ' "$f" > "$out"
 done
 
-
 ##checking the new number of articles with abstracts
 num_ab_articles=$(cat ../data/clean/batch_??.xml | grep -o '<Abstract>' | wc -l)
 echo "Number of articles with an abstact: $num_ab_articles"
