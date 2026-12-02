@@ -25,6 +25,7 @@ Setting test_run=False will run all the articles available that match the criter
 
 The pipeline will end with the production of therapy_wordcloud.png located in results/. 
 It may take a few minutes from project completion to the appearance of this file within the results directory. 
+data/raw and data/clean directories will be created within scripts
 
 .gitignore directory, contains data/, results/, RHistroy, Rdata, slurm_logs, & snakemake directories and files.
 Data and results directories are contained in the .gitignore folder to prevent public access.
